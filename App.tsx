@@ -1,45 +1,41 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { StatusBar } from 'react-native';
+import HomeScreen from './src/screens/Homescreen';
+import GameScreen from './src/screens/Gamescreen';
+import GameOverScreen from './src/screens/GameOverScreen';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+export default function App() {
+  const [screen, setScreen] = useState('home');
+  const [finalScore, setFinalScore] = useState(0);
+  const [highScore, setHighScore] = useState(0);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const startGame = () => setScreen('game');
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+  const endGame = (score) => {
+    setFinalScore(score);
+    if (score > highScore) setHighScore(score);
+    setScreen('gameover');
+  };
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  const goHome = () => setScreen('home');
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <>
+      <StatusBar barStyle="light-content" backgroundColor="#050A18" />
+      {screen === 'home' && (
+        <HomeScreen onPlay={startGame} highScore={highScore} />
+      )}
+      {screen === 'game' && (
+        <GameScreen onGameOver={endGame} />
+      )}
+      {screen === 'gameover' && (
+        <GameOverScreen
+          score={finalScore}
+          highScore={highScore}
+          onReplay={startGame}
+          onHome={goHome}
+        />
+      )}
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

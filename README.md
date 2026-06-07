@@ -1,97 +1,95 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🛸 Guard of Aliens
 
-# Getting Started
+A fast-paced space defense game built with React Native. Protect your alien colony from relentless enemy waves!
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 📁 Project Structure
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+```
+GuardOfAliens/
+├── App.js                          ← Root component & screen router
+├── package.json
+├── android/
+│   └── app/src/main/res/values/
+│       └── strings.xml             ← Android string resources
+└── src/
+    └── screens/
+        ├── HomeScreen.js           ← Main menu with animations
+        ├── GameScreen.js           ← Game loop, controls, collision
+        └── GameOverScreen.js       ← Score reveal & rank system
+```
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
+## 🎮 Gameplay
+
+| Element      | Description |
+|-------------|-------------|
+| 🚀 Player   | Your ship at the bottom — drag horizontally to move |
+| 👾 Colony   | 3 aliens in the middle with 3 HP each (9 shields total) |
+| 👹 Enemies  | Spawn from the top; kill your aliens or escape to drain shields |
+| ⚡ Auto-fire | Your ship fires automatically — just focus on positioning |
+| 🌊 Waves    | Enemies get faster every 150 points |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js ≥ 18
+- React Native CLI
+- Android Studio (for Android) or Xcode (for iOS)
+
+### Install & Run
+
+```bash
+# Install dependencies
+npm install
+
+# Start Metro bundler
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+# Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run on iOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🎨 Design System
 
-## Step 3: Modify your app
+| Token       | Value       | Usage              |
+|------------|-------------|-------------------|
+| Background  | `#050A18`   | Deep space navy    |
+| Primary     | `#00FF9D`   | Bullets, shields   |
+| Danger      | `#FF3D71`   | Game over, low HP  |
+| Electric    | `#3D9BFF`   | UI accents         |
+| Gold        | `#FFD700`   | Wave label, best   |
+| Dim text    | `#7A9CC0`   | Secondary labels   |
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🏆 Rank System
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+| Score   | Rank        |
+|--------|-------------|
+| 0       | 🌑 RECRUIT  |
+| 1–99   | 🌒 CADET    |
+| 100–299| ⭐ GUARDIAN |
+| 300–599| 🌟 COMMANDER|
+| 600–999| 💫 ADMIRAL  |
+| 1000+  | 🏆 LEGEND   |
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
+## 📦 Dependencies
 
-You've successfully run and modified your React Native App. :partying_face:
+Zero third-party dependencies — built entirely with core React Native APIs:
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- `Animated` — all screen transitions and game effects
+- `PanResponder` — touch drag controls
+- `requestAnimationFrame` — 60fps game loop
+- `StyleSheet` — themed UI components

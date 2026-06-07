@@ -1,3 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">godofwaraiversion</string>
+    <string name="app_name">Abakali WarLords</string>
+    <string name="app_tagline">Protect the colony at all costs.</string>
+
+    <!-- HUD Labels -->
+    <string name="hud_score">SCORE</string>
+    <string name="hud_shields">SHIELDS</string>
+    <string name="hud_wave">WAVE</string>
+
+    <!-- Screens -->
+    <string name="btn_deploy">DEPLOY NOW</string>
+    <string name="btn_replay">TRY AGAIN</string>
+    <string name="btn_home">MAIN MENU</string>
+    <string name="btn_resume">RESUME</string>
+    <string name="btn_pause">PAUSE</string>
+
+    <string name="label_mission">MISSION BRIEF</string>
+    <string name="mission_body">A hostile force threatens your alien colony. You are their last line of defense. Protect them at all costs.</string>
+
+    <string name="label_mission_failed">MISSION FAILED</string>
+    <string name="label_best_score">BEST SCORE</string>
+    <string name="label_your_score">YOUR SCORE</string>
+    <string name="label_new_high">NEW HIGH SCORE!</string>
+    <string name="label_paused">PAUSED</string>
+    <string name="label_paused_sub">Mission on hold, Commander.</string>
+
+    <!-- Ranks -->
+    <string name="rank_recruit">RECRUIT</string>
+    <string name="rank_cadet">CADET</string>
+    <string name="rank_guardian">GUARDIAN</string>
+    <string name="rank_commander">COMMANDER</string>
+    <string name="rank_admiral">ADMIRAL</string>
+    <string name="rank_legend">LEGEND</string>
+
+    <!-- Controls hint -->
+    <string name="hint_controls">DRAG to move · Auto-fire enabled</string>
 </resources>
